@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Productone — Computers &amp; Laptops</title>
+<meta name="description" content="Productone is a computer and laptop store that shows exactly what's inside every product — full spec sheets for laptops, desktops, components and accessories." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0E14'/%3E%3Cpath d='M8 24V8h16' stroke='%235EEAD4' stroke-width='3' fill='none'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23F5A623'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#/" data-route="shop">
+      <span class="logo-mark">◲</span> productone
+    </a>
+    <nav class="main-nav" aria-label="Site pages">
+      <button class="nav-link active" data-route="shop">Shop</button>
+      <button class="nav-link" data-route="about">About</button>
+      <button class="nav-link" data-route="support">Support</button>
+      <button class="nav-link" data-route="firewall">Firewall</button>
+      <button class="nav-link" data-route="contact">Contact</button>
+    </nav>
+    <div class="header-actions">
+      <form class="search-form" id="searchForm" role="search">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search products…" autocomplete="off" />
+        <button type="submit" class="search-btn" aria-label="Search">⌕</button>
+      </form>
+      <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+        <span class="cart-icon">▤</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="external-bar" id="externalBar" hidden>
+  <div class="external-bar-inner">
+    <span class="external-label">Also search <strong id="externalQuery"></strong> on:</span>
+    <div class="external-links" id="externalLinks"></div>
+    <button class="external-close" id="externalClose" aria-label="Dismiss">✕</button>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ============ SHOP ============ -->
+  <section class="page" id="page-shop">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">SPEC — SELECT — SHIP</p>
+        <h1 class="hero-title">Hardware, read like a<br />schematic.</h1>
+        <p class="hero-sub">Every listing here shows exactly what's inside — no marketing filler, no mystery
+          specs. Filter by what you're building, compare the numbers, order in a few clicks.</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value" id="statCount">13</span>
+            <span class="stat-label">in stock now</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">4</span>
+            <span class="stat-label">categories</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">24hr</span>
+            <span class="stat-label">avg. ship time</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="filter-row" role="tablist" aria-label="Product categories">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="laptops">Laptops</button>
+        <button class="chip" data-filter="desktops">Desktops</button>
+        <button class="chip" data-filter="components">Components</button>
+        <button class="chip" data-filter="accessories">Accessories</button>
+      </div>
+      <div class="catalog-header">
+        <h2 id="catalogTitle">All products</h2>
+        <span class="catalog-count" id="catalogCount"></span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="page page-section" id="page-about" hidden>
+    <div class="page-inner">
+      <p class="hero-eyebrow">ABOUT PRODUCTONE</p>
+      <h1 class="page-title">Built by people who<br />read the spec sheet.</h1>
+      <div class="about-lede">
+        <p>Productone started in a dorm room with three laptops on the floor and a shared
+          frustration: store listings that hid the two numbers that actually mattered behind
+          marketing words like "blazing" and "ultra".</p>
+        <p>We do it differently. Every product page leads with the specs, the whole specs,
+          and nothing but the specs. If a laptop has a downgraded webcam or a power supply is
+          louder than the competition under load, you'll see it right on the card — because
+          you'd find out anyway, just after the return window closed.</p>
+      </div>
+
+      <div class="value-grid">
+        <article class="value-card">
+          <span class="value-icon">⌗</span>
+          <h3>Specs first</h3>
+          <p>Clock speeds, latencies, wattages — the real numbers are on every card before any adjectives are.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-icon">◫</span>
+          <h3>No filler</h3>
+          <p>If we don't have something useful to say about a product, we don't say anything at all.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-icon">⏱</span>
+          <h3>Support that answers</h3>
+          <p>Real humans, median reply under 4 hours, and we'll tell you when a cheaper part is the smarter buy.</p>
+        </article>
+      </div>
+
+      <div class="hero-stats about-stats">
+        <div class="stat"><span class="stat-value">2019</span><span class="stat-label">founded</span></div>
+        <div class="stat"><span class="stat-value">48k+</span><span class="stat-label">orders shipped</span></div>
+        <div class="stat"><span class="stat-value">4.9★</span><span class="stat-label">avg. review</span></div>
+        <div class="stat"><span class="stat-value">&lt;4hr</span><span class="stat-label">median support reply</span></div>
+      </div>
+
+      <button class="cta-btn" data-route="shop">Browse the catalog →</button>
+    </div>
+  </section>
+
+  <!-- ============ SUPPORT ============ -->
+  <section class="page page-section" id="page-support" hidden>
+    <div class="page-inner">
+      <p class="hero-eyebrow">SUPPORT</p>
+      <h1 class="page-title">Answers, fast.</h1>
+      <p class="page-sub">Most questions are answered below. For anything else,
+        <button class="inline-link" data-route="contact">send us a message</button> — median reply under 4 hours.</p>
+
+      <div class="policy-grid">
+        <article class="policy-card">
+          <h3>Shipping</h3>
+          <p>In-stock orders dispatch within 24 hours. Free shipping over $500; flat $12 under. Tracking is emailed the moment your box leaves the warehouse.</p>
+        </article>
+        <article class="policy-card">
+          <h3>Returns</h3>
+          <p>30 days, no interrogation. If it doesn't fit your build, send it back in any resalable state for a full refund.</p>
+        </article>
+        <article class="policy-card">
+          <h3>Warranty</h3>
+          <p>2-year Productone warranty on everything we sell, on top of any manufacturer coverage. Components carry the full manufacturer term (up to 10 years).</p>
+        </article>
+        <article class="policy-card">
+          <h3>Payments</h3>
+          <p>All major cards, UPI, and net banking. This demo storefront doesn't process real payments yet — checkout is simulated client-side.</p>
+        </article>
+      </div>
+
+      <h2 class="faq-heading">Frequently asked</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do the prices here match other stores?</summary>
+          <p>We price against the market daily. When you search, the bar above the catalog also gives you one-click links to compare the same product on Amazon, Flipkart, eBay, Best Buy and Walmart.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I swap a part in a desktop build?</summary>
+          <p>Yes — every desktop can be configured with different memory or storage from our components range. Add both to your cart and note it at checkout; we assemble and test before shipping.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the warranty actually cover?</summary>
+          <p>Any defect that isn't your fault: dead pixels beyond the manufacturer's allowance, coil whine, failed drives, ports dying. Accidental damage (drops, spills) isn't covered.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do returns work for opened items?</summary>
+          <p>Open it, test it, use it — as long as all included accessories come back, the return is treated identically to an unopened one within the 30-day window.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is this a real store?</summary>
+          <p>It's a fully working storefront demo — browsing, search, cart and checkout all run locally in your browser. No payment or order data leaves your machine.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="page page-section" id="page-contact" hidden>
+    <div class="page-inner contact-layout">
+      <div>
+        <p class="hero-eyebrow">CONTACT</p>
+        <h1 class="page-title">Talk to a human.</h1>
+        <p class="page-sub">Order questions, build advice, warranty claims — this form reaches
+          the same queue as email, and we answer everything.</p>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="cfName">Name</label>
+              <input type="text" id="cfName" required autocomplete="name" placeholder="Ada Lovelace" />
+            </div>
+            <div class="field">
+              <label for="cfEmail">Email</label>
+              <input type="email" id="cfEmail" required autocomplete="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cfTopic">Topic</label>
+              <select id="cfTopic">
+                <option value="general">General question</option>
+                <option value="order">Order support</option>
+                <option value="returns">Returns &amp; warranty</option>
+                <option value="builds">Build advice</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfOrder">Order # <span class="optional">(optional)</span></label>
+              <input type="text" id="cfOrder" placeholder="PO-00000" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cfMessage">Message</label>
+            <textarea id="cfMessage" rows="5" required placeholder="What do you need?"></textarea>
+          </div>
+          <button type="submit" class="cta-btn">Send message →</button>
+          <p class="form-note">Demo site — messages aren't transmitted anywhere.</p>
+        </form>
+      </div>
+      <aside class="contact-aside">
+        <div class="policy-card">
+          <h3>Email</h3>
+          <p>support@productone.example<br />Replies within 4 hours, 7 days a week.</p>
+        </div>
+        <div class="policy-card">
+          <h3>Phone</h3>
+          <p>+1 (555) 010-0100<br />Mon–Sat, 9:00–19:00 IST</p>
+        </div>
+        <div class="policy-card">
+          <h3>Warehouse</h3>
+          <p>Unit 14, Circuit Lane<br />Bengaluru 560001<br />Pickups by appointment.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ FIREWALL ============ -->
+  <section class="page page-section" id="page-firewall" hidden>
+    <div class="page-inner">
+      <p class="hero-eyebrow">SECURITY</p>
+      <h1 class="page-title">Basic firewall.</h1>
+      <p class="page-sub">A packet-filter simulation that runs entirely in your browser: it watches a
+        stream of simulated inbound requests and drops any source IP on the blocklist.
+        Rules persist across reloads; the traffic log is per-session.</p>
+
+      <div class="fw-grid">
+        <article class="fw-card">
+          <div class="fw-status-head">
+            <span class="fw-dot" id="fwDot"></span>
+            <div>
+              <h3 class="fw-card-title" id="fwStatusText">Firewall active</h3>
+              <p class="fw-card-sub" id="fwStatusSub">Filtering simulated inbound traffic against your rules.</p>
+            </div>
+          </div>
+          <button class="cta-btn" id="fwToggle">Disable firewall</button>
+        </article>
+
+        <article class="fw-card">
+          <h3 class="fw-card-title">Traffic summary</h3>
+          <div class="fw-stats">
+            <div class="fw-stat"><span class="stat-value" id="fwAllowed">0</span><span class="stat-label">allowed</span></div>
+            <div class="fw-stat"><span class="stat-value fw-stat-blocked" id="fwBlocked">0</span><span class="stat-label">blocked</span></div>
+            <div class="fw-stat"><span class="stat-value" id="fwRate">0%</span><span class="stat-label">block rate</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="fw-lower">
+        <section class="fw-rules" aria-label="Blocklist rules">
+          <h3 class="fw-card-title">Blocklist rules</h3>
+          <form class="fw-ip-form" id="fwIpForm">
+            <input type="text" id="fwIpInput" class="fw-ip-input" placeholder="e.g. 203.0.113.7" autocomplete="off" spellcheck="false" />
+            <button type="submit" class="add-btn">Block IP</button>
+          </form>
+          <ul class="fw-ip-list" id="fwIpList"></ul>
+        </section>
+
+        <section class="fw-log" aria-label="Traffic log">
+          <div class="fw-log-head">
+            <h3 class="fw-card-title">Live traffic log</h3>
+            <div class="fw-log-actions">
+              <button class="chip" id="fwPauseBtn">Pause feed</button>
+              <button class="chip" id="fwClearBtn">Clear log</button>
+            </div>
+          </div>
+          <table class="log-table">
+            <thead>
+              <tr><th>Time</th><th>Source IP</th><th>Request</th><th>Decision</th></tr>
+            </thead>
+            <tbody id="fwLogBody">
+              <tr class="log-empty-row"><td colspan="4" class="fw-log-empty">Waiting for traffic…</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <p class="form-note">Simulation only — this demo storefront has no server, so no real network
+        traffic is inspected. Wire the same rule engine to a backend or edge firewall for production use.</p>
+    </div>
+  </section>
+
+</main>
+
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-header">
+    <h3>Your cart</h3>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span class="cart-total-mono" id="cartTotal">$0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+<div class="cart-scrim" id="cartScrim"></div>
+
+<!-- ============ PRODUCT DETAIL MODAL ============ -->
+<div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalName">
+  <div class="modal-scrim" data-close-modal></div>
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose" aria-label="Close details">✕</button>
+    <div class="modal-media">
+      <img id="modalImg" src="" alt="" />
+    </div>
+    <div class="modal-info">
+      <div class="card-top">
+        <h2 class="modal-name" id="modalName"></h2>
+        <span class="card-tag" id="modalTag" hidden></span>
+      </div>
+      <p class="card-blurb modal-blurb" id="modalBlurb"></p>
+      <dl class="card-specs" id="modalSpecs"></dl>
+      <div class="modal-buy">
+        <span class="card-price modal-price" id="modalPrice"></span>
+        <div class="qty-stepper">
+          <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+          <span class="qty-value" id="qtyValue" aria-live="polite">1</span>
+          <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="add-btn modal-add-btn" id="modalAddBtn">Add to cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#/" data-route="shop"><span class="logo-mark">◲</span> productone</a>
+      <p>Hardware, read like a schematic.<br />Full specs on every listing since 2019.</p>
+    </div>
+    <nav class="footer-col" aria-label="Shop categories">
+      <h4>Shop</h4>
+      <button data-route="shop" data-shop-filter="all">All products</button>
+      <button data-route="shop" data-shop-filter="laptops">Laptops</button>
+      <button data-route="shop" data-shop-filter="desktops">Desktops</button>
+      <button data-route="shop" data-shop-filter="components">Components</button>
+      <button data-route="shop" data-shop-filter="accessories">Accessories</button>
+    </nav>
+    <nav class="footer-col" aria-label="Company">
+      <h4>Company</h4>
+      <button data-route="about">About</button>
+      <button data-route="support">Support</button>
+      <button data-route="firewall">Firewall</button>
+      <button data-route="contact">Contact</button>
+    </nav>
+    <div class="footer-col footer-fineprint">
+      <h4>Fine print</h4>
+      <p>Demo storefront. No real payments.<br />© 2026 productone.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ridgeline 16 laptop">
+  <defs>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#1B2230" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="#12161F"/>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <rect width="400" height="300" fill="url(#glow)"/>
+  <!-- lid (16in, wider) -->
+  <rect x="108" y="56" width="184" height="112" rx="10" fill="#0F141D" stroke="#5EEAD4" stroke-width="2.5"/>
+  <rect x="120" y="68" width="160" height="88" rx="4" fill="#5EEAD4" opacity="0.05"/>
+  <rect x="120" y="68" width="160" height="88" rx="4" fill="none" stroke="#2E4F4A" stroke-width="1"/>
+  <line x1="136" y1="86" x2="264" y2="86" stroke="#2E4F4A" stroke-width="3" stroke-linecap="round"/>
+  <line x1="136" y1="100" x2="240" y2="100" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <line x1="150" y1="114" x2="252" y2="114" stroke="#2E4F4A" stroke-width="3" stroke-linecap="round"/>
+  <line x1="136" y1="128" x2="216" y2="128" stroke="#F5A623" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <line x1="136" y1="142" x2="188" y2="142" stroke="#2E4F4A" stroke-width="3" stroke-linecap="round"/>
+  <!-- base -->
+  <path d="M84 172 H316 L332 194 Q334 202 322 202 H78 Q66 202 68 194 Z" fill="#0F141D" stroke="#5EEAD4" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="182" y="178" width="36" height="6" rx="3" fill="#2E4F4A"/>
+  <!-- speaker grilles -->
+  <line x1="94" y1="187" x2="130" y2="187" stroke="#232A38" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 4"/>
+  <line x1="270" y1="187" x2="306" y2="187" stroke="#232A38" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 4"/>
+  <path d="M14 30 V14 H30 M370 14 H386 V30 M386 270 V286 H370 M30 286 H14 V270" fill="none" stroke="#5EEAD4" stroke-width="2" opacity="0.3"/>
+  <text x="24" y="280" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="2" fill="#8891A0">LP-002 // RIDGELINE 16</text>
+</svg>
